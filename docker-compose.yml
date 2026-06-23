@@ -1,0 +1,20 @@
+services:
+  cfos-web-manager:
+    build: .
+    image: cfos-web-manager
+    container_name: cfos-web-manager
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      # Optional: preconfigure a single connection (otherwise use the GUI login).
+      # - CFOS_HOST=192.168.1.99
+      # - CFOS_API_KEY=your-rest-api-key
+      # - CFOS_VERIFY_TLS=false
+    volumes:
+      # Persist saved connection profiles across container restarts
+      - cfos-data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  cfos-data:

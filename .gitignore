@@ -1,0 +1,20 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+server/data/
+coverage/
+web/.shots/
+web/.playwright-mcp/
+.playwright-mcp/
+
+# Build-Infos & lokale Artefakte
+*.tsbuildinfo
+.claude/
+/login.png

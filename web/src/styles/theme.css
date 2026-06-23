@@ -1,0 +1,227 @@
+/* ==========================================================================
+   cFOS Manager – Design-System
+   Technische NOC-Aesthetik: tiefes Anthrazit, scharfes Teal, semantische
+   Statusfarben fuer Firewall-Logik (accept/deny/warn).
+   ========================================================================== */
+
+:root {
+  /* Flaechen – von tief nach erhaben */
+  --bg-app: #080b10;
+  --bg-sunken: #06090d;
+  --bg-panel: #0f141c;
+  --bg-panel-2: #131a24;
+  --bg-elevated: #19222f;
+  --bg-hover: #1d2837;
+  --bg-active: #233042;
+
+  /* Linien */
+  --border: #212c3b;
+  --border-soft: #1a2430;
+  --border-strong: #30405499;
+  --border-focus: #e23b2b;
+
+  /* Text */
+  --text: #e7eef6;
+  --text-muted: #94a2b4;
+  --text-dim: #5d6b7d;
+  --text-faint: #3f4b5a;
+
+  /* Primaer-Akzent: Fortinet-Rot (#da291c) – Markenfarbe von FortiOS */
+  --accent: #da291c;
+  --accent-bright: #ef4130;
+  --accent-dim: #a81d12;
+  --accent-soft: #da291c1f;
+  --accent-line: #da291c55;
+  --on-accent: #fff1ef; /* heller Text/Icon auf dem roten Akzent */
+
+  /* Semantik – Firewall-Logik */
+  --green: #46c46a;
+  --green-soft: #46c46a1f;
+  --red: #f4585f;
+  --red-soft: #f4585f1f;
+  --amber: #e0a32e;
+  --amber-soft: #e0a32e1f;
+  --blue: #4f9cf9;
+  --blue-soft: #4f9cf91f;
+  --violet: #9d7bf0;
+  --violet-soft: #9d7bf01f;
+
+  /* Typografie */
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12.5px;
+  --fs-base: 13.5px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 23px;
+  --fs-2xl: 30px;
+
+  /* Radien & Schatten */
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 0 1px var(--accent-line), 0 8px 30px -10px rgba(218, 41, 28, 0.28);
+
+  /* Layout */
+  --sidebar-w: 264px;
+  --topbar-h: 56px;
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Light-Theme – ueberschreibt nur Farben/Schatten (Typografie/Layout bleiben)
+   -------------------------------------------------------------------------- */
+:root[data-theme='light'] {
+  --bg-app: #eef1f6;
+  --bg-sunken: #e6eaf0;
+  --bg-panel: #ffffff;
+  --bg-panel-2: #f5f7fa;
+  --bg-elevated: #ffffff;
+  --bg-hover: #eef1f5;
+  --bg-active: #e3e8ef;
+
+  --border: #dce1e9;
+  --border-soft: #e9edf2;
+  --border-strong: #c3ccd8;
+  --border-focus: #da291c;
+
+  --text: #1b2433;
+  --text-muted: #586577;
+  --text-dim: #8593a3;
+  --text-faint: #aab4c1;
+
+  --accent: #d2261a;
+  --accent-bright: #b11d10; /* dunkler -> lesbar als Text/aktiv auf hell */
+  --accent-dim: #8f1409;
+  --accent-soft: #d2261a14;
+  --accent-line: #d2261a3d;
+  --on-accent: #fff4f2;
+
+  --green: #2f9e51;
+  --green-soft: #2f9e5117;
+  --red: #d83a40;
+  --red-soft: #d83a4015;
+  --amber: #b27514;
+  --amber-soft: #b2751417;
+  --blue: #2f7de0;
+  --blue-soft: #2f7de015;
+  --violet: #7858d4;
+  --violet-soft: #7858d415;
+
+  --shadow-sm: 0 1px 2px rgba(20, 30, 55, 0.08);
+  --shadow-md: 0 6px 18px -6px rgba(20, 30, 55, 0.16);
+  --shadow-lg: 0 24px 60px -20px rgba(20, 30, 55, 0.26);
+  --shadow-glow: 0 0 0 1px var(--accent-line), 0 8px 30px -10px rgba(210, 38, 26, 0.2);
+
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg-app);
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(218, 41, 28, 0.07), transparent 60%),
+    radial-gradient(900px 500px at -5% 110%, rgba(79, 156, 249, 0.045), transparent 55%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='light'] body {
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(210, 38, 26, 0.045), transparent 60%),
+    radial-gradient(900px 500px at -5% 110%, rgba(47, 125, 224, 0.04), transparent 55%);
+}
+:root[data-theme='light'] *::-webkit-scrollbar-thumb { background: #c3ccd866; background-clip: padding-box; }
+:root[data-theme='light'] *::-webkit-scrollbar-thumb:hover { background: #aab4c1; background-clip: padding-box; }
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { color: var(--accent-bright); }
+
+code, kbd, samp, .mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'zero' 1;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+::placeholder { color: var(--text-faint); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Scrollbars im Tool-Stil */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: #28354666;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: #36475c99; background-clip: padding-box; }
+
+/* Auswahl */
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}

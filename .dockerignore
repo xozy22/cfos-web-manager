@@ -1,0 +1,27 @@
+# Dependencies (reinstalled inside the image)
+node_modules
+**/node_modules
+
+# Build output (rebuilt inside the image)
+web/dist
+**/*.tsbuildinfo
+
+# Runtime data & secrets – must never end up in the image
+server/data
+**/.env
+.env
+
+# VCS, tooling and local artifacts
+.git
+.gitignore
+.dockerignore
+.claude
+.playwright-mcp
+web/.shots
+web/.playwright-mcp
+*.log
+
+# Docs & screenshots (not needed at runtime)
+docs
+*.md
+login.png
