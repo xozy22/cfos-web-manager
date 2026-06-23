@@ -167,7 +167,7 @@ Enter the shown key together with the host/IP on the login screen.
 ## Project structure
 
 ```
-cFOS-GUI/
+cfos-web-manager/
 ├── package.json                 # workspaces + scripts (npm run dev/build/start)
 ├── Dockerfile                   # multi-stage build, single runtime container
 ├── docker-compose.yml           # one-command deployment + data volume

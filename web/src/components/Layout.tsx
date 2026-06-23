@@ -32,7 +32,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="brand">
           <BrandMark />
           <div style={{ lineHeight: 1.15 }}>
-            <div className="brand-name">cFOS<span className="sub"> Manager</span></div>
+            <div className="brand-name">cFOS<span className="sub"> Web Manager</span></div>
             <div className="brand-tag">FortiOS · CMDB</div>
           </div>
         </div>

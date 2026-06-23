@@ -88,7 +88,7 @@ export function LoginPage() {
           </div>
           <div>
             <div style={{ fontWeight: 700, fontSize: 'var(--fs-lg)', letterSpacing: '-0.02em' }}>
-              cFOS<span style={{ color: 'var(--accent)' }}> Manager</span>
+              cFOS<span style={{ color: 'var(--accent)' }}> Web Manager</span>
             </div>
             <div className="brand-tag">Container FortiOS · REST-API</div>
           </div>
